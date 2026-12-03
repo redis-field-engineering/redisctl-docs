@@ -4608,20 +4608,30 @@ when selected explicitly with <code>--tools</code>.</p>
 </span></code></pre></div>
 <p>All fields are optional. An empty file is equivalent to the default read-only policy.</p>
 <h3 id="per-call-redis-urls">Per-call Redis URLs<a class="headerlink" href="#per-call-redis-urls" title="Permanent link">&para;</a></h3>
-<p>The legacy database tools retain their optional <code>url</code> input, but reject an explicit
-per-call URL by default, before profile resolution or connection/cache access.
-Configure a startup target with <code>--database-url</code> or <code>REDIS_URL</code>, or select a
-configured profile with the tool's <code>profile</code> input.</p>
+<p>The legacy database tools retain their optional <code>url</code> input. By default,
+executing a tool against an explicit per-call URL is denied before profile
+resolution or connection cache access. Supply credentials through the operator-configured startup URL
+(<code>--database-url</code> or <code>REDIS_URL</code>) or a configured database profile. A tool call
+can select a configured profile with its <code>profile</code> input.</p>
 <p>Operators who need the legacy URL precedence can enable it in the policy file:</p>
 <div class="language-toml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">[database]</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">allow_url_override</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 </span></code></pre></div>
-<p>With this setting, an explicit tool <code>url</code> takes precedence over <code>profile</code> and the
-startup target. The setting is independent of safety tiers and tool allow lists:
-<code>tier = "full"</code> and an explicit tool allow do not enable URL overrides. Tool
-arguments cannot change the setting. It is honored only in <code>[database]</code>; the
-experimental <code>redis-mcp</code> backend keeps its fixed-target contract. <code>show_policy</code>
-reports the resolved setting as <code>database_url_override_allowed</code>.</p>
+<p>With this setting, a valid, credential-free tool <code>url</code> takes precedence over
+<code>profile</code> and the startup target. Credentials in URL userinfo or query
+parameters, including <code>user</code> and <code>pass</code> for Unix sockets, cause a policy denial
+before connection or cache access. Redis connection options such as the
+database number and protocol remain available. A <code>redis_command</code> dry run can
+preview a valid, credential-free URL at either policy setting. It only validates
+the URL. A malformed URL records <code>resolution_failed</code> in the audit event.</p>
+<p>The setting is independent of safety tiers and tool allow lists. Operators set
+it in <code>[database]</code>. The experimental <code>redis-mcp</code> backend uses a fixed target.
+<code>show_policy</code> reports the setting as <code>database_url_override_allowed</code>.</p>
+<p>The legacy backend retains up to 16 cached database connections per server
+state, keyed by resolved URL. Inserting a connection into a full cache evicts
+the oldest cached insertion. Calls that already hold a connection can continue
+using it. The host checks a cached connection before reuse and reconnects if
+the check fails.</p>
 <h3 id="evaluation-order">Evaluation Order<a class="headerlink" href="#evaluation-order" title="Permanent link">&para;</a></h3>
 <p>When a tool is invoked, the policy evaluates access in this order:</p>
 <ol>

@@ -3280,6 +3280,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#database-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#with-arguments" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3781,6 +3792,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#database-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Targets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#with-arguments" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4020,6 +4042,50 @@ configuration should use <code>"writes"</code>.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="database-targets">Database Targets<a class="headerlink" href="#database-targets" title="Permanent link">&para;</a></h3>
+<p>Database audit records can include <code>database_target</code> at any audit level,
+independent of <code>include_args</code>. The field describes selection before the
+connection attempt, so a connection or command error can still carry a target.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>profile:&lt;name&gt;</code></td>
+<td>The selected configured profile resolved successfully. Names must be 1–64 ASCII characters, start with a letter or digit, and contain only letters, digits, underscores, or hyphens. Use non-sensitive profile names.</td>
+</tr>
+<tr>
+<td><code>configured_url</code></td>
+<td>The process-selected URL. This source label identifies one fixed URL within the process.</td>
+</tr>
+<tr>
+<td><code>redacted</code></td>
+<td>A selected credential-free per-call URL or a resolved profile whose name falls outside the allowed format.</td>
+</tr>
+<tr>
+<td><code>resolution_failed</code></td>
+<td>Legacy target resolution failed, such as when a per-call URL was malformed or no default target was available.</td>
+</tr>
+<tr>
+<td><code>unresolved</code></td>
+<td>Policy denied the call before target selection, including when a per-call URL override was disabled or contained credentials.</td>
+</tr>
+</tbody>
+</table>
+<p>Other calls that stop before selection or never select a target omit the field.
+For example, a database call with invalid tool arguments fails before selection.
+Other toolsets omit the field.</p>
+<p>Legacy selection checks a per-call URL first, then an explicit profile, then
+the process-configured URL and the default profile path. Credential rejections
+produce <code>tool_denied</code> events. Malformed URLs produce <code>tool_error</code> events with
+a fixed diagnostic and a <code>resolution_failed</code> target, including during a
+<code>redis_command</code> dry run. Audit arguments replace both <code>url</code> and <code>profile</code> selectors
+with redaction markers. The pilot reports its startup-resolved target after
+the executor's policy check.</p>
 <h3 id="with-arguments">With Arguments<a class="headerlink" href="#with-arguments" title="Permanent link">&para;</a></h3>
 <p>When <code>include_args = true</code>, an <code>arguments</code> field is added containing the tool's input parameters. Built-in credential fields and the additional fields listed in <code>redact_fields</code> are replaced with <code>[REDACTED]</code>:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
@@ -4040,6 +4106,10 @@ sanitized. The arbitrary-command tools retain the command name for diagnosis
 but always redact every positional operand, since Redis command arguments can
 carry credentials or application secrets. These mandatory protections cannot
 be disabled by changing <code>redact_fields</code>.</p>
+<p>Database audit records replace top-level <code>url</code> and <code>profile</code> arguments with
+<code>[REDACTED]</code> regardless of value type or whether selection succeeds.
+Non-null database argument payloads outside the expected object shape are
+redacted in full.</p>
 <h2 id="routing-audit-logs">Routing Audit Logs<a class="headerlink" href="#routing-audit-logs" title="Permanent link">&para;</a></h2>
 <p>Audit events use <code>target: "audit"</code> so you can route them separately from application logs using <code>RUST_LOG</code> filtering:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># All logs at info, audit at debug</span>
