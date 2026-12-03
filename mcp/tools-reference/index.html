@@ -4874,7 +4874,17 @@ free database without a subscription of its own.</p>
 </tbody>
 </table>
 <h2 id="database-toolset-147-tools">Database Toolset (147 tools)<a class="headerlink" href="#database-toolset-147-tools" title="Permanent link">&para;</a></h2>
-<p>Direct Redis database operations. Requires <code>--database-url</code> connection. Select with <code>--tools database</code> or target specific sub-modules.</p>
+<p>Direct Redis database operations. Select with <code>--tools database</code> or target specific sub-modules.</p>
+<p>The legacy backend rejects an explicit per-call <code>url</code> unless the operator
+enables URL overrides. When enabled, the per-call <code>url</code> takes precedence over
+all other target settings. See <a href="../configuration/#per-call-redis-urls">Per-call Redis URLs</a>.</p>
+<p>Without a per-call <code>url</code>, the legacy backend uses the per-call <code>profile</code> if
+supplied, then the startup URL (<code>--database-url</code> or <code>REDIS_URL</code>). If neither is
+set, it uses the first profile selected at startup. With no profile selected at
+startup, it uses the configured default database profile, or the first database
+profile by name if no default is set.</p>
+<p>The <code>redis-mcp</code> pilot uses a fixed startup target and omits per-call <code>url</code> and
+<code>profile</code> inputs.</p>
 <h3 id="databaseserver-14-tools"><code>database:server</code> (14 tools)<a class="headerlink" href="#databaseserver-14-tools" title="Permanent link">&para;</a></h3>
 <p>Server-level operations -- connectivity, server info, client listing, slow log, memory stats, latency, ACL inspection, and config management.</p>
 <table>
