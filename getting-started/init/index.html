@@ -3935,6 +3935,10 @@ checks for planned project files run before Redis Cloud is asked for a database.
 An existing file where an output needs a directory is refused without writing
 project files. Preflight does not reserve the paths: permissions or concurrent
 changes can still cause a write to fail later.</p>
+<p>On Unix, init warns when it plans to add a new credential to an existing
+group- or world-readable <code>.env</code>, including with <code>--dry-run</code>. The warning shows
+the file's mode. Init preserves that mode. Run <code>chmod 600 .env</code> to restrict
+access before adding credentials.</p>
 <h2 id="pinned-tools">Pinned tools<a class="headerlink" href="#pinned-tools" title="Permanent link">&para;</a></h2>
 <p>The MCP configs launch exact releases: redis-mcp-server through uvx, the <code>mcp/redis</code>
 image by digest when uvx is missing, and mcp-remote for Context Retriever. init itself
