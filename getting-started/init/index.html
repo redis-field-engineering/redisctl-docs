@@ -3854,6 +3854,10 @@ up before.</p>
 <td>install a missing redis-cli without asking. On a terminal init asks before running the official installer from packages.redis.io; a run with nothing to ask (piped stdin, <code>CI</code> set, or <code>--defaults</code>) only prints the install command unless this flag is set</td>
 </tr>
 <tr>
+<td><code>--no-install-client</code></td>
+<td>skip installing the Redis database client and product SDK packages, including additions to <code>requirements.txt</code></td>
+</tr>
+<tr>
 <td><code>--skills-repo &lt;dir&gt;</code></td>
 <td>copy skills from a local redis/agent-skills checkout (offline-safe); a same-named skill dir that init did not copy and the skills CLI does not track is kept as it is</td>
 </tr>
@@ -3907,6 +3911,9 @@ up before.</p>
 </tr>
 </tbody>
 </table>
+<p>With <code>--no-install-client</code>, dry runs and applied runs report skipped package
+changes and give manual installation steps where available. The redis-cli and
+skills options still apply, and init continues to wire and validate the project.</p>
 <h2 id="cloud-endpoint-dns">Cloud endpoint DNS<a class="headerlink" href="#cloud-endpoint-dns" title="Permanent link">&para;</a></h2>
 <p>Before connecting to a Cloud database, init checks its authoritative DNS record.
 A confirmed missing record is polled on a 150-second deadline (a query in flight
