@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -3356,15 +3356,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#database-toolset-132-tools" class="md-nav__link">
+  <a href="#database-toolset-147-tools" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Database Toolset (132 tools)
+        Database Toolset (147 tools)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Database Toolset (132 tools)">
+    <nav class="md-nav" aria-label="Database Toolset (147 tools)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3390,10 +3390,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#databasestructures-42-tools" class="md-nav__link">
+  <a href="#databasestructures-54-tools" class="md-nav__link">
     <span class="md-ellipsis">
       
-        database:structures (42 tools)
+        database:structures (54 tools)
       
     </span>
   </a>
@@ -3423,10 +3423,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#databasesearch-18-tools" class="md-nav__link">
+  <a href="#databasesearch-21-tools" class="md-nav__link">
     <span class="md-ellipsis">
       
-        database:search (18 tools)
+        database:search (21 tools)
       
     </span>
   </a>
@@ -4150,15 +4150,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#database-toolset-132-tools" class="md-nav__link">
+  <a href="#database-toolset-147-tools" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Database Toolset (132 tools)
+        Database Toolset (147 tools)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Database Toolset (132 tools)">
+    <nav class="md-nav" aria-label="Database Toolset (147 tools)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4184,10 +4184,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#databasestructures-42-tools" class="md-nav__link">
+  <a href="#databasestructures-54-tools" class="md-nav__link">
     <span class="md-ellipsis">
       
-        database:structures (42 tools)
+        database:structures (54 tools)
       
     </span>
   </a>
@@ -4217,10 +4217,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#databasesearch-18-tools" class="md-nav__link">
+  <a href="#databasesearch-21-tools" class="md-nav__link">
     <span class="md-ellipsis">
       
-        database:search (18 tools)
+        database:search (21 tools)
       
     </span>
   </a>
@@ -4369,7 +4369,7 @@
 
 
 <h1 id="tools-reference">Tools Reference<a class="headerlink" href="#tools-reference" title="Permanent link">&para;</a></h1>
-<p>The redisctl MCP server exposes <strong>376 tools</strong> across 4 toolsets and 2 system tools for managing Redis Cloud, Redis Enterprise, and direct database operations. The machine-checked <a href="../compatibility/">MCP catalog</a> is the compatibility source of truth.</p>
+<p>The redisctl MCP server exposes <strong>391 tools</strong> across 4 toolsets and 2 system tools for managing Redis Cloud, Redis Enterprise, and direct database operations. The machine-checked <a href="../compatibility/">MCP catalog</a> is the compatibility source of truth.</p>
 <p>Tools are organized into <strong>toolsets</strong> (Cloud, Enterprise, Database, App) and further into <strong>sub-modules</strong> that can be selectively loaded with the <a href="../configuration/#the-tools-flag"><code>--tools</code> flag</a>.</p>
 <p>Tools that modify state require <code>--read-only=false</code> or an appropriate <a href="../configuration/#safety-tiers">safety tier</a>.</p>
 <p>For the default legacy database backend, configure a Redis URL with
@@ -4873,7 +4873,7 @@ free database without a subscription of its own.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="database-toolset-132-tools">Database Toolset (132 tools)<a class="headerlink" href="#database-toolset-132-tools" title="Permanent link">&para;</a></h2>
+<h2 id="database-toolset-147-tools">Database Toolset (147 tools)<a class="headerlink" href="#database-toolset-147-tools" title="Permanent link">&para;</a></h2>
 <p>Direct Redis database operations. Requires <code>--database-url</code> connection. Select with <code>--tools database</code> or target specific sub-modules.</p>
 <h3 id="databaseserver-14-tools"><code>database:server</code> (14 tools)<a class="headerlink" href="#databaseserver-14-tools" title="Permanent link">&para;</a></h3>
 <p>Server-level operations -- connectivity, server info, client listing, slow log, memory stats, latency, ACL inspection, and config management.</p>
@@ -4983,8 +4983,8 @@ free database without a subscription of its own.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="databasestructures-42-tools"><code>database:structures</code> (42 tools)<a class="headerlink" href="#databasestructures-42-tools" title="Permanent link">&para;</a></h3>
-<p>Data structure operations -- hashes, lists, sets, sorted sets, streams, pub/sub inspection, set algebra, and granular field/member accessors.</p>
+<h3 id="databasestructures-54-tools"><code>database:structures</code> (54 tools)<a class="headerlink" href="#databasestructures-54-tools" title="Permanent link">&para;</a></h3>
+<p>Data structure operations -- hashes, lists, sets, sorted sets, streams and stream consumer groups, pub/sub publish and inspection, set algebra, and granular field/member accessors.</p>
 <table>
 <thead>
 <tr>
@@ -5020,6 +5020,14 @@ free database without a subscription of its own.</p>
 <tr>
 <td><code>redis_lindex</code></td>
 <td>Get list element by index</td>
+</tr>
+<tr>
+<td><code>redis_lrem</code></td>
+<td>Remove list elements by value <em>(write)</em></td>
+</tr>
+<tr>
+<td><code>redis_ltrim</code></td>
+<td>Trim a list to an index range and confirm the command succeeded <em>(write)</em></td>
 </tr>
 <tr>
 <td><code>redis_smembers</code></td>
@@ -5078,8 +5086,36 @@ free database without a subscription of its own.</p>
 <td>Get stream length</td>
 </tr>
 <tr>
+<td><code>redis_xinfo_groups</code></td>
+<td>List a stream's consumer groups</td>
+</tr>
+<tr>
+<td><code>redis_xpending</code></td>
+<td>Summarize a consumer group's pending entries. Pass <code>count</code> for details, custom bounds, or filters.</td>
+</tr>
+<tr>
+<td><code>redis_xgroup_create</code></td>
+<td>Create a consumer group <em>(write)</em></td>
+</tr>
+<tr>
+<td><code>redis_xreadgroup</code></td>
+<td>Read entries as a group consumer <em>(write)</em></td>
+</tr>
+<tr>
+<td><code>redis_xack</code></td>
+<td>Acknowledge processed entries <em>(write)</em></td>
+</tr>
+<tr>
+<td><code>redis_xgroup_destroy</code></td>
+<td>Destroy a consumer group <em>(destructive)</em></td>
+</tr>
+<tr>
 <td><code>redis_pubsub_channels</code></td>
 <td>List active pub/sub channels</td>
+</tr>
+<tr>
+<td><code>redis_publish</code></td>
+<td>Publish a message to a channel <em>(write)</em></td>
 </tr>
 </tbody>
 </table>
@@ -5155,8 +5191,8 @@ free database without a subscription of its own.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="databasesearch-18-tools"><code>database:search</code> (18 tools)<a class="headerlink" href="#databasesearch-18-tools" title="Permanent link">&para;</a></h3>
-<p>Full-text and vector search via RediSearch -- index management, aliases, dictionaries, synonyms, FT.SEARCH, FT.AGGREGATE, explain, and profile.</p>
+<h3 id="databasesearch-21-tools"><code>database:search</code> (21 tools)<a class="headerlink" href="#databasesearch-21-tools" title="Permanent link">&para;</a></h3>
+<p>Full-text and vector search via RediSearch -- index management, aliases, dictionaries, synonyms, FT.SEARCH, KNN vector search, FT.AGGREGATE, explain, and profile, plus binary vector storage in hash fields.</p>
 <table>
 <thead>
 <tr>
@@ -5172,6 +5208,18 @@ free database without a subscription of its own.</p>
 <tr>
 <td><code>redis_ft_search</code></td>
 <td>Execute full-text search</td>
+</tr>
+<tr>
+<td><code>redis_ft_vector_search</code></td>
+<td>KNN vector search with an optional pre-filter</td>
+</tr>
+<tr>
+<td><code>redis_vector_set_hash</code></td>
+<td>Store a FLOAT32/FLOAT64 vector in a hash field <em>(write)</em></td>
+</tr>
+<tr>
+<td><code>redis_vector_get_hash</code></td>
+<td>Decode a hash field containing 1 to 16,384 finite FLOAT32 or FLOAT64 elements</td>
 </tr>
 <tr>
 <td><code>redis_ft_aggregate</code></td>
@@ -5330,8 +5378,8 @@ classification and blocking rules.</p>
 <tbody>
 <tr>
 <td>Cloud</td>
-<td><code>subscriptions</code> (36), <code>account</code> (33), <code>networking</code> (51), <code>fixed</code> (27), <code>raw</code> (1)</td>
-<td><strong>148</strong></td>
+<td><code>subscriptions</code> (36), <code>account</code> (33), <code>networking</code> (51), <code>fixed</code> (27), <code>provisioning</code> (2), <code>raw</code> (1)</td>
+<td><strong>150</strong></td>
 </tr>
 <tr>
 <td>Enterprise</td>
@@ -5340,8 +5388,8 @@ classification and blocking rules.</p>
 </tr>
 <tr>
 <td>Database</td>
-<td><code>server</code> (14), <code>keys</code> (31), <code>structures</code> (42), <code>diagnostics</code> (4), <code>json</code> (16), <code>search</code> (18), <code>aliases</code> (4), <code>bulk</code> (2), <code>raw</code> (1)</td>
-<td><strong>132</strong></td>
+<td><code>server</code> (14), <code>keys</code> (31), <code>structures</code> (54), <code>diagnostics</code> (4), <code>json</code> (16), <code>search</code> (21), <code>aliases</code> (4), <code>bulk</code> (2), <code>raw</code> (1)</td>
+<td><strong>147</strong></td>
 </tr>
 <tr>
 <td>App</td>
@@ -5356,7 +5404,7 @@ classification and blocking rules.</p>
 <tr>
 <td><strong>Total</strong></td>
 <td></td>
-<td><strong>374</strong></td>
+<td><strong>391</strong></td>
 </tr>
 </tbody>
 </table>
